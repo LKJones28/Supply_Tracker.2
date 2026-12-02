@@ -32,3 +32,8 @@ class Plan(PlanTemplate):
     self.map_1.markers = [
       GoogleMap.Marker(position=location, label=place_name, title=place_name)
     ]
+
+  @handle("Add_Location", "click")
+  def Add_Location_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    open_form("SupplyMap.Send")

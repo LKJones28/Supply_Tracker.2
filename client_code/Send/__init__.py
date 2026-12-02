@@ -18,3 +18,8 @@ class Send(SendTemplate):
     results = GoogleMap.geocode(address=self.location_search.text)
     result = results[0].geometry.location
     print(result)
+
+  @handle("send_button_2", "click")
+  def send_button_2_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    open_form("SupplyMap.Plan")
