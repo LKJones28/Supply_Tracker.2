@@ -1,9 +1,9 @@
-from ._anvil_designer import Form1Template
+from ._anvil_designer import PlanTemplate
 from anvil import *
 import anvil.server
 
 
-class Form1(Form1Template):
+class Plan(PlanTemplate):
   def __init__(self, **properties):
     super().__init__(**properties)
 

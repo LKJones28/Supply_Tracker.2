@@ -1,0 +1,22 @@
+<anvil-form layout="SupplyMap.Layouts.BaseLayout">
+  <anvil-block slot="actions"></anvil-block>
+  <anvil-block slot="content">
+    <anvil-component type="ColumnPanel" name="card_1" prop:role="card" prop:background="theme:Text" prop:foreground="theme:Primary">
+      <anvil-component type="Label" name="label_3" prop:text="You have a supply drop" prop:role="eyebrow" container:grid_position="MKDKED,HOIGAV"></anvil-component>
+      <anvil-component type="Spacer" name="spacer_3" prop:height="32" container:grid_position="FFXPGX,UIQGER"></anvil-component>
+      <anvil-component type="Label" name="location_show" prop:text="Location Name:" prop:role="eyebrow" prop:foreground="theme:Primary" container:grid_position="YFUADW,SIKXTB KUONAG,BSBWPY"></anvil-component>
+      <anvil-component type="Spacer" name="spacer_1" prop:height="61.77777099609375" container:grid_position="YFUADW,SIKXTB XKAJYY,POMNXB"></anvil-component>
+      <anvil-component type="Label" name="coordinates" prop:text="Coordinates:" prop:role="eyebrow" container:grid_position="YFUADW,SIKXTB YINRYY,AGHXCE"></anvil-component>
+      <anvil-component type="Spacer" name="spacer_2" prop:height="61.77777099609375" container:grid_position="YFUADW,SIKXTB YCAJTA,XFQRAV"></anvil-component>
+      <anvil-component type="Label" name="label_2" prop:text="Would you like to proceed with this supply drop?" prop:role="eyebrow" container:grid_position="YFUADW,SIKXTB DOPHQE,EQBBYF"></anvil-component>
+      <anvil-component type="Button" name="Accept_Button" prop:text="Yes" prop:background="#000000" prop:foreground="theme:Primary" container:grid_position="YFUADW,SIKXTB PBBVXZ,KBNLVY"></anvil-component>
+      <anvil-component type="Button" name="Decline_Button" prop:text="No
+" prop:background="#000000" prop:border="" prop:foreground="theme:Primary" container:grid_position="YFUADW,SIKXTB PBBVXZ,OXBBWX"></anvil-component>
+      <anvil-component type="GoogleMap" name="map_2" prop:height="507.9259033203125" prop:margin='[null,null,"5",null]' prop:background_color="#000000" container:grid_position="YFUADW,OACXYF"></anvil-component>
+    </anvil-component>
+    <anvil-component type="Button" name="send" prop:text="Send Location" prop:icon="fa:location-arrow" prop:visible="true" prop:enabled="false" prop:background="theme:Text" prop:foreground="theme:Primary"></anvil-component>
+  </anvil-block>
+  <anvil-block slot="title">
+    <anvil-component type="Label" name="label_1" prop:text="SupplyTracker:" prop:foreground="theme:Primary"></anvil-component>
+  </anvil-block>
+</anvil-form>
