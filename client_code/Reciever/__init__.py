@@ -18,3 +18,8 @@ class Reciever(RecieverTemplate):
     results = GoogleMap.geocode(address=self.location_search.text)
     result = results[0].geometry.location
     print(result)
+
+  @handle("button_1", "click")
+  def button_1_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    open_form("SupplyMap.Plan")

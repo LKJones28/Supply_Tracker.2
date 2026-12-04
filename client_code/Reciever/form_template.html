@@ -1,6 +1,10 @@
 <anvil-form layout="SupplyMap.Layouts.BaseLayout">
   <anvil-block slot="actions"></anvil-block>
   <anvil-block slot="content">
+    <anvil-component type="ColumnPanel" name="card_2" prop:role="card" prop:foreground="theme:Muted">
+      <anvil-component type="Button" name="button_1" prop:text="Sender" prop:background="#000" prop:foreground="theme:Primary" container:grid_position="ZXOCUE,EDIHRZ"></anvil-component>
+      <anvil-component type="Button" name="button_2" prop:text="Reciever" prop:background="#000000" prop:foreground="theme:Primary" prop:enabled="false" container:grid_position="ZXOCUE,NJGQLG"></anvil-component>
+    </anvil-component>
     <anvil-component type="ColumnPanel" name="card_1" prop:role="card" prop:background="theme:Text" prop:foreground="theme:Primary">
       <anvil-component type="Label" name="label_3" prop:text="You have a supply drop" prop:role="eyebrow" container:grid_position="MKDKED,HOIGAV"></anvil-component>
       <anvil-component type="Spacer" name="spacer_3" prop:height="32" container:grid_position="FFXPGX,UIQGER"></anvil-component>

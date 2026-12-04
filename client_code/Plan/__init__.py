@@ -37,3 +37,8 @@ class Plan(PlanTemplate):
   def Add_Location_click(self, **event_args):
     """This method is called when the button is clicked"""
     open_form("SupplyMap.Send")
+
+  @handle("Reciever_Button", "click")
+  def Reciever_Button_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    open_form("SupplyMap.Reciever")

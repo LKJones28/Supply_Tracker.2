@@ -1,6 +1,10 @@
 <anvil-form layout="SupplyMap.Layouts.BaseLayout">
   <anvil-block slot="actions"></anvil-block>
   <anvil-block slot="content">
+    <anvil-component type="ColumnPanel" name="card_2" prop:role="card" prop:foreground="theme:Muted">
+      <anvil-component type="Button" name="button_1" prop:text="Sender" prop:background="#000" prop:foreground="theme:Primary" prop:enabled="false" container:grid_position="ZXOCUE,EDIHRZ"></anvil-component>
+      <anvil-component type="Button" name="Reciever_Button" prop:text="Reciever" prop:background="#000000" prop:foreground="theme:Primary" container:grid_position="ZXOCUE,NJGQLG"></anvil-component>
+    </anvil-component>
     <anvil-component type="ColumnPanel" name="card_1" prop:role="card" prop:background="theme:Text">
       <anvil-component type="Label" name="label_2" prop:text="Location Name:" prop:role="eyebrow" prop:foreground="theme:Primary" container:grid_position="LEQGVE,ZIDUCC"></anvil-component>
       <anvil-component type="TextBox" name="location_name" prop:background="theme:Surface" prop:foreground="theme:Primary" on:change="self.enable_search_btn" container:grid_position="LEQGVE,ERYVSP"></anvil-component>
