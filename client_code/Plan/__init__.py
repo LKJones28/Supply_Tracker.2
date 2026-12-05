@@ -15,25 +15,10 @@ class Plan(PlanTemplate):
     )
 
   def search_for_location(self, **event_args):
-    place_name = self.location_name.text.strip()
-    if not place_name:
-      return
-    address = self.location_search.text.strip()
-    if not address:
-      return
-    results = GoogleMap.geocode(address=address)
-    if not results:
-      alert("No matching location found. Try a more specific search.")
-      return
-
-    location = results[0].geometry.location
-    self.map_1.center = location
-    self.map_1.zoom = 12
-    self.map_1.markers = [
-      GoogleMap.Marker(position=location, label=place_name, title=place_name)
-    ]
-
-  @handle("Add_Location", "click")
+    results = GoogleMap.geocode(address=self.location_search.text)
+    result = results[0].geometry.location
+    print(result)
+    
   def Add_Location_click(self, **event_args):
     """This method is called when the button is clicked"""
     open_form("SupplyMap.Send")
