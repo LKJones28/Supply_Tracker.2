@@ -15,9 +15,8 @@ class Plan(PlanTemplate):
     )
 
   def search_for_location(self, **event_args):
-    results = GoogleMap.geocode(address=self.location_search.text)
-    result = results[0].geometry.location
-    print(result)
+    location = anvil.server.call("geocode_location", self.location_search.text)
+    print(location)
     
   def Add_Location_click(self, **event_args):
     """This method is called when the button is clicked"""

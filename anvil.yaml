@@ -6,6 +6,11 @@ runtime_options:
   client_version: '3'
   server_spec: {base: python310-minimal}
   version: 3
+secrets:
+  GEOCODING_DEMO_KEY:
+    type: secret
+    value:
+      CQJ3T6BFTNLU25VI: {? '' : Ai7/XMS6U0hfj002xR7dI8DhRtjCtFD3SO9g9P01kfFE5cRSVSepXXjDOPvUoF5hfHzNsieW/r++3jtRsQmlPMmkAHQX1pgVv8tj91UD3iX8TcOkewqmTxsS1C0kT92goJwhQa60B00GSX9Fxc+PlrNlU0iMYELhdi6yvjWQXRNdcKCRcdQy6KjCOJw6iuHcmzkh/XvJbNvsrlHAILUWYcImTNc55e25N7DKS77KpnX5GmiCARNgz/yW}
 services:
 - client_config: {enable_v2: true}
   server_config: {}
@@ -13,5 +18,8 @@ services:
 - client_config: {api_key: AIzaSyCt78MK_dsvzefbQdoOwamAO-P3kFrtWBg}
   server_config: {}
   source: /runtime/services/google.yml
+- client_config: {}
+  server_config: {}
+  source: /runtime/services/anvil/secrets.yml
 startup: {module: Plan, type: form}
 startup_form: null
