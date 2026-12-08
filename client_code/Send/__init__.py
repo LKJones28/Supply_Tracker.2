@@ -26,11 +26,14 @@ class Send(SendTemplate):
 
   @handle("Confirm_Button", "click")
   def Confirm_Button_click(self, **event_args):
-    self.supply_txt.visible = True
     self.supply_list.visible = True
     self.Confirm_Button.visible = False
     self.Decline_Button.visible = False
 
   @handle("supply_list", "change")
   def supply_list_change(self, **event_args):
-    
+    self.send_button.enabled = bool(self.supply_list.text.strip())
+
+  @handle("send_button_2", "click")
+  def Return_Planner(self, **event_args):
+    open_form("SupplyMap.Plan")
