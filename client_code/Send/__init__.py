@@ -6,7 +6,11 @@ import anvil.server
 
 
 class Send(SendTemplate):
-  def __init__(self, location_name=None, latitude=None, longitude=None, **properties):
+  def __init__(
+    #Default Map settings
+    self, location_name=None, latitude=None, longitude=None,
+    center_lat=None, center_lng=None, zoom=10, **properties
+  ):
     super().__init__(**properties)
     self.location_name = location_name
     self.latitude = latitude
@@ -16,12 +20,23 @@ class Send(SendTemplate):
       self.location_show.text = "Location Name: {}".format(location_name)
 
     if latitude is not None and longitude is not None:
-      map_position = GoogleMap.LatLng(latitude, longitude)
-      self.coordinates.text = "Coordinates: {}, {}".format(latitude, longitude)
-      self.plan_map2.center = map_position
-      self.plan_map2.zoom = 10
+      self.coordinates.text = "Coordinates: {}, {}".format(
+        latitude, longitude
+      )
+
+      if center_lat is not None and center_lng is not None:
+        map_center = GoogleMap.LatLng(center_lat, center_lng)
+      else:
+        map_center = GoogleMap.LatLng(latitude, longitude)
+
+      marker_position = GoogleMap.LatLng(latitude, longitude)
+      self.plan_map2.center = map_center
+      self.plan_map2.zoom = zoom
       self.plan_map2.add_component(
-        GoogleMap.Marker(position=map_position, title=location_name or "Selected location")
+        GoogleMap.Marker(
+          position=marker_position,
+          title=location_name or "Selected location"
+        )
       )
 
   @handle("Confirm_Button", "click")
@@ -35,5 +50,12 @@ class Send(SendTemplate):
     self.send_button.enabled = bool(self.supply_list.text.strip())
 
   @handle("send_button_2", "click")
-  def Return_Planner(self, **event_args):
-    open_form("SupplyMap.Plan")
+  def send_button_2_click(self, **event_args):
+    center = self.plan_map2.center
+    open_form("SupplyMap.Plan", location_name=self.location_name,
+      latitude=self.latitude,
+      longitude=self.longitude,
+      center_lat=center.lat,
+      center_lng=center.lng,
+      zoom=self.plan_map2.zoom
+    )
