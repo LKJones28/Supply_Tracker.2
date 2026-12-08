@@ -4,25 +4,51 @@ import anvil.google.auth, anvil.google.drive
 from anvil.google.drive import app_files
 import anvil.server
 
-
 class Plan(PlanTemplate):
   def __init__(self, **properties):
     super().__init__(**properties)
+    self.latitude = self.longitude = None
+    self.location_marker = None
 
   def enable_search_btn(self, **event_args):
     self.search_btn.enabled = bool(
       self.location_name.text.strip() and self.location_search.text.strip()
     )
+    self.Add_Location.enabled = False
+    self.latitude = self.longitude = None
+    if self.location_marker is not None:
+      self.location_marker.remove()
+      self.location_marker = None
 
   def search_for_location(self, **event_args):
     location = anvil.server.call("geocode_location", self.location_search.text)
-    print(location)
-    
+    if location is None:
+      alert("No matching location found. Check the address and try again.")
+      return
+
+    latitude = location["latitude"]
+    longitude = location["longitude"]
+    map_position = GoogleMap.LatLng(latitude, longitude)
+
+    if self.location_marker is not None:
+      self.location_marker.remove()
+
+    self.location_marker = GoogleMap.Marker(
+      position=map_position,
+      title=self.location_name.text.strip()
+    )
+    self.plan_map.add_component(self.location_marker)
+    self.plan_map.center = map_position
+    self.plan_map.zoom = 10
+    self.Add_Location.enabled = True
+    self.latitude = latitude
+    self.longitude = longitude
+
+#events
+  @handle("Add_Location", "click")
   def Add_Location_click(self, **event_args):
-    """This method is called when the button is clicked"""
-    open_form("SupplyMap.Send")
+    open_form("SupplyMap.Send", location_name=self.location_name.text.strip(), latitude=self.latitude, longitude=self.longitude)
 
   @handle("Reciever_Button", "click")
   def Reciever_Button_click(self, **event_args):
-    """This method is called when the button is clicked"""
     open_form("SupplyMap.Reciever")

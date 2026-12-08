@@ -6,20 +6,31 @@ import anvil.server
 
 
 class Send(SendTemplate):
-  def __init__(self, **properties):
+  def __init__(self, location_name=None, latitude=None, longitude=None, **properties):
     super().__init__(**properties)
+    self.location_name = location_name
+    self.latitude = latitude
+    self.longitude = longitude
 
-  def enable_search_btn(self, **event_args):
-    self.search_btn.enabled = (
-      self.location_name.text != "" and self.location_search.text != ""
-    )
+    if location_name:
+      self.location_show.text = "Location Name: {}".format(location_name)
 
-  def search_for_location(self, **event_args):
-    results = GoogleMap.geocode(address=self.location_search.text)
-    result = results[0].geometry.location
-    print(result)
+    if latitude is not None and longitude is not None:
+      map_position = GoogleMap.LatLng(latitude, longitude)
+      self.coordinates.text = "Coordinates: {}, {}".format(latitude, longitude)
+      self.plan_map2.center = map_position
+      self.plan_map2.zoom = 10
+      self.plan_map2.add_component(
+        GoogleMap.Marker(position=map_position, title=location_name or "Selected location")
+      )
 
-  @handle("send_button_2", "click")
-  def send_button_2_click(self, **event_args):
-    """This method is called when the button is clicked"""
-    open_form("SupplyMap.Plan")
+  @handle("Confirm_Button", "click")
+  def Confirm_Button_click(self, **event_args):
+    self.supply_txt.visible = True
+    self.supply_list.visible = True
+    self.Confirm_Button.visible = False
+    self.Decline_Button.visible = False
+
+  @handle("supply_list", "change")
+  def supply_list_change(self, **event_args):
+    
