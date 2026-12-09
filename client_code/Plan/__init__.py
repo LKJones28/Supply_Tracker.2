@@ -4,13 +4,14 @@ import anvil.google.auth, anvil.google.drive
 from anvil.google.drive import app_files
 import anvil.server
 
-#Everything 
 class Plan(PlanTemplate):
+  #Primary variables for most functions
   def __init__(self, **properties):
     super().__init__(**properties)
     self.latitude = self.longitude = None
     self.location_marker = None
 
+  #This is the function that enables the search button
   def enable_search_btn(self, **event_args):
     self.search_btn.enabled = bool(
       self.location_name.text.strip() and self.location_search.text.strip()
@@ -21,6 +22,7 @@ class Plan(PlanTemplate):
       self.location_marker.remove()
       self.location_marker = None
 
+  #This is the function that finds the location's name
   def search_for_location(self, **event_args):
     location = anvil.server.call("geocode_location", self.location_search.text)
     if location is None:
@@ -45,7 +47,7 @@ class Plan(PlanTemplate):
     self.latitude = latitude
     self.longitude = longitude
 
-#events
+  #This is the event that goes to the next page and transfers the map's location to the sending page.
   @handle("Add_Location", "click")
   def Add_Location_click(self, **event_args):
     open_form("SupplyMap.Send", location_name=self.location_name.text.strip(), latitude=self.latitude, longitude=self.longitude)

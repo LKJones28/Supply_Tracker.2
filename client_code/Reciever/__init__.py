@@ -6,6 +6,7 @@ import anvil.server
 
 
 class Reciever(RecieverTemplate):
+  #Primary variables for most functions and showing information from the Send page
   def __init__(self, location_name=None, latitude=None, longitude=None, center_lat=None, center_lng=None, zoom=10, **properties):
     super().__init__(**properties)
     self.location_name = location_name
@@ -34,13 +35,9 @@ class Reciever(RecieverTemplate):
           title=location_name or "Selected location"
         )
       )
-      
-  def enable_search_btn(self, **event_args):
-    self.search_btn.enabled = (
-      self.location_name.text != "" and self.location_search.text != ""
-    )
 
-  def search_for_location(self, **event_args):
-    results = GoogleMap.geocode(address=self.location_search.text)
-    result = results[0].geometry.location
-    print(result)
+  #Denying the 
+  @handle("Decline_Button", "click")
+  def Decline_Supplies(self, **event_args):
+    
+

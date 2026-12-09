@@ -6,6 +6,7 @@ import anvil.server
 
 
 class Send(SendTemplate):
+  #Primary variables for most functions 
   def __init__(self, location_name=None, latitude=None, longitude=None, center_lat=None, center_lng=None, zoom=10, **properties):
     super().__init__(**properties)
     self.location_name = location_name
@@ -35,6 +36,7 @@ class Send(SendTemplate):
         )
       )
 
+  #Showing and hiding different components.
   @handle("Confirm_Button", "click")
   def Confirm_Button_click(self, **event_args):
     self.supply_list.visible = True
@@ -43,10 +45,12 @@ class Send(SendTemplate):
     self.Confirm_Button.visible = False
     self.Decline_Button.visible = False
 
+  #Enabling sending the location
   @handle("supply_list", "change")
   def enable_send_btn(self, **event_args):
     self.send_button.enabled = bool(self.supply_list.text.strip())
 
+  #Returning the user to the Plan page
   @handle("exit_button", "click")
   def exit_button_click(self, **event_args):
     center = self.plan_map2.center
@@ -58,6 +62,7 @@ class Send(SendTemplate):
       zoom=self.plan_map2.zoom
     )
 
+  #Opening the Receiver page and transferring all data from the map, location, and supply list to it.
   @handle("send_button", "click")
   def send_button_click(self, **event_args):
     open_form("SupplyMap.Reciever", location_name=self.location_name, latitude=self.latitude, longitude=self.longitude)
