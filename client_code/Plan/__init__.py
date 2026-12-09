@@ -48,7 +48,3 @@ class Plan(PlanTemplate):
   @handle("Add_Location", "click")
   def Add_Location_click(self, **event_args):
     open_form("SupplyMap.Send", location_name=self.location_name.text.strip(), latitude=self.latitude, longitude=self.longitude)
-
-  @handle("Reciever_Button", "click")
-  def Reciever_Button_click(self, **event_args):
-    open_form("SupplyMap.Reciever")
