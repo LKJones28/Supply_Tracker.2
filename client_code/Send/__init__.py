@@ -42,15 +42,24 @@ class Send(SendTemplate):
   @handle("Confirm_Button", "click")
   def Confirm_Button_click(self, **event_args):
     self.supply_list.visible = True
+    self.label_4.visible = True
+    self.exit_button.visible = True
     self.Confirm_Button.visible = False
     self.Decline_Button.visible = False
 
   @handle("supply_list", "change")
-  def supply_list_change(self, **event_args):
-    self.send_button.enabled = bool(self.supply_list.text.strip())
+  def enable_send_btn(self, **event_args):
+    self.send_button.enabled = bool(
+      self.supply_list.text.strip()
+    )
+    self.send_button.enabled = False
+    self.latitude = self.longitude = None
+    if self.location_marker is not None:
+      self.location_marker.remove()
+      self.location_marker = None
 
-  @handle("send_button_2", "click")
-  def send_button_2_click(self, **event_args):
+  @handle("exit_button", "click")
+  def exit_button_click(self, **event_args):
     center = self.plan_map2.center
     open_form("SupplyMap.Plan", location_name=self.location_name,
       latitude=self.latitude,
