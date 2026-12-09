@@ -59,3 +59,7 @@ class Send(SendTemplate):
       center_lng=center.lng,
       zoom=self.plan_map2.zoom
     )
+
+  @handle("send_button", "click")
+  def send_button_click(self, **event_args):
+    open_form("SupplyMap.Reciever", location_show=self.location_name.text.strip(), Supply_Recieve=self.supply_list.text.strip(), latitude=self.latitude, longitude=self.longitude)
