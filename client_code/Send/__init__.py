@@ -49,14 +49,7 @@ class Send(SendTemplate):
 
   @handle("supply_list", "change")
   def enable_send_btn(self, **event_args):
-    self.send_button.enabled = bool(
-      self.supply_list.text.strip()
-    )
-    self.send_button.enabled = False
-    self.latitude = self.longitude = None
-    if self.location_marker is not None:
-      self.location_marker.remove()
-      self.location_marker = None
+    self.send_button.enabled = bool(self.supply_list.text.strip())
 
   @handle("exit_button", "click")
   def exit_button_click(self, **event_args):
