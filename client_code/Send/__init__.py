@@ -6,11 +6,7 @@ import anvil.server
 
 
 class Send(SendTemplate):
-  def __init__(
-    #Default Map settings
-    self, location_name=None, latitude=None, longitude=None,
-    center_lat=None, center_lng=None, zoom=10, **properties
-  ):
+  def __init__(self, location_name=None, latitude=None, longitude=None, center_lat=None, center_lng=None, zoom=10, **properties):
     super().__init__(**properties)
     self.location_name = location_name
     self.latitude = latitude
