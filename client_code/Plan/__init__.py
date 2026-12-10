@@ -6,8 +6,10 @@ import anvil.server
 
 class Plan(PlanTemplate):
   #Primary variables for most functions
-  def __init__(self, **properties):
+  def __init__(self, declined=False, accepted=False. **properties):
     super().__init__(**properties)
+    self.declined_txt.visible = declined
+    self.accepted_txt_txt.visible = accepted
     self.latitude = self.longitude = None
     self.location_marker = None
 

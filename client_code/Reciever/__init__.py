@@ -39,5 +39,8 @@ class Reciever(RecieverTemplate):
   #Denying the supplies
   @handle("Decline_Button", "click")
   def Decline_Supplies(self, **event_args):
-    open_form("SupplyMap.Plan", Declined=declined_txt.visible=True)
+    open_form("SupplyMap.Plan", declined=True)
 
+  @handle("Accept_Button", "click")
+  def Accept_Button_click(self, **event_args):
+    open_form("SupplyMap.Plan", accepted=True)
