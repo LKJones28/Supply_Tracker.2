@@ -46,4 +46,5 @@ class Reciever(RecieverTemplate):
 
   @handle("Accept_Button", "click")
   def Accept_Supplies(self, **event_args):
+  def Accept_Button_click(self, **event_args):
     open_form("SupplyMap.Plan", accepted=True)
