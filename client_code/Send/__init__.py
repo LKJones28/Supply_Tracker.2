@@ -65,5 +65,5 @@ class Send(SendTemplate):
   #Opening the Receiver page and transferring all data from the map, location, and supply list to it.
   @handle("send_button", "click")
   def send_button_click(self, **event_args):
-    open_form("SupplyMap.Reciever", location_name=self.location_name, latitude=self.latitude, longitude=self.longitude)
+    open_form("SupplyMap.Reciever", list=self.supply_list.text.strip(), location_name=self.location_name, latitude=self.latitude, longitude=self.longitude)
 
