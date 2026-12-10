@@ -54,16 +54,9 @@ class Send(SendTemplate):
   @handle("exit_button", "click")
   def exit_button_click(self, **event_args):
     center = self.plan_map2.center
-    open_form("SupplyMap.Plan", location_name=self.location_name,
-      latitude=self.latitude,
-      longitude=self.longitude,
-      center_lat=center.lat,
-      center_lng=center.lng,
-      zoom=self.plan_map2.zoom
-    )
+    open_form("SupplyMap.Plan", location_name=self.location_name, latitude=self.latitude, longitude=self.longitude, center_lat=center.lat, center_lng=center.lng, zoom=self.plan_map2.zoom)
 
   #Opening the Receiver page and transferring all data from the map, location, and supply list to it.
   @handle("send_button", "click")
   def send_button_click(self, **event_args):
-    open_form("SupplyMap.Reciever", location_name=self.location_name, latitude=self.latitude, longitude=self.longitude)
-
+    open_form("SupplyMap.Reciever", list=self.supply_list.text.strip(), location_name=self.location_name, latitude=self.latitude, longitude=self.longitude)
